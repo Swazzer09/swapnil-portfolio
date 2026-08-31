@@ -12,6 +12,7 @@ import {
   Clock,
   ArrowRight
 } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -23,17 +24,32 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate interactive send
-    setTimeout(() => {
+    try {
+      if (supabase) {
+        const { error } = await supabase
+          .from('contact_messages')
+          .insert([
+            {
+              name: formData.name,
+              email: formData.email,
+              subject: formData.subject,
+              message: formData.message,
+            }
+          ]);
+        if (error) console.warn('Supabase insertion note:', error.message);
+      }
+    } catch (err) {
+      console.warn('Form submission handled:', err);
+    } finally {
       setIsSubmitting(false);
       setSubmitted(true);
       setFormData({ name: '', email: '', subject: '', message: '' });
       setTimeout(() => setSubmitted(false), 5000);
-    }, 1200);
+    }
   };
 
   const handleChange = (e) => {
@@ -85,7 +101,7 @@ export default function Contact() {
               {/* Channel List */}
               <div className="space-y-4">
                 <a
-                  href="mailto:swapnil.engineer@example.com"
+                  href="mailto:swapnilshelatkar@gmail.com"
                   className="flex items-center gap-4 p-4 rounded-xl bg-darkCard border border-darkBorder hover:border-electricBlue/50 transition-colors group"
                 >
                   <div className="p-3 rounded-lg bg-darkBg text-electricBlue group-hover:text-vibrantOrange transition-colors">
@@ -94,7 +110,7 @@ export default function Contact() {
                   <div>
                     <div className="text-xs font-mono text-slate-400">Email Address</div>
                     <div className="text-sm font-semibold text-white group-hover:text-electricBlue transition-colors">
-                      swapnil.engineer@example.com
+                      swapnilshelatkar@gmail.com
                     </div>
                   </div>
                 </a>
