@@ -12,72 +12,78 @@ import {
   Activity,
   Play,
   Copy,
-  Check
+  Check,
+  Bot
 } from 'lucide-react';
 
 const codeSnippets = {
-  python: {
-    filename: 'ai_pipeline.py',
-    icon: Code,
+  aiAgent: {
+    filename: 'ai_agents.py',
+    icon: Bot,
     lang: 'python',
-    code: `class SoftwareArchitect:
+    code: `class AIAgentSuite:
     def __init__(self):
-        self.role = "Senior Software Engineer"
-        self.specialties = ["Scalable Systems", "SQL & Analytics", "GenAI", "Healthcare Tech"]
-        self.status = "Optimizing Production Workflows"
+        self.developer = "Swapnil Shelatkar"
+        self.role = "Senior Software Engineer & Business Analyst"
+        self.agents = ["Error Resolution Agent", "HL7 Email Agent"]
 
-    def build_solution(self, complex_problem):
-        pipeline = EnterpriseDataPipeline(complex_problem)
-        metrics = pipeline.process(batch_size=50000)
+    def execute_prompt_automation(self, project_kickoff_data):
+        """Automates project kickoff communications & reduces manual effort"""
+        prompt_template = PromptEngine.load("kickoff_template_v2")
+        email_content = prompt_template.render(project_kickoff_data)
         
         return {
             "status": "SUCCESS",
-            "latency": "14ms",
-            "uptime": "99.99%",
-            "result": "Simple, practical experience created"
+            "communication_consistency": "100%",
+            "manual_effort_reduced": "High",
+            "delivered": email_content
         }`
   },
   sql: {
-    filename: 'query_optimization.sql',
+    filename: 'citiustech_analytics.sql',
     icon: Database,
     lang: 'sql',
-    code: `-- Optimized Healthcare Analytics Aggregation Query
-WITH PatientMetrics AS (
+    code: `-- CitiusTech SQL Data Cleaning & Metrics Aggregation
+WITH CleanedData AS (
   SELECT 
-    facility_id,
-    COUNT(DISTINCT patient_id) AS total_patients,
-    AVG(treatment_duration_mins) AS avg_duration,
-    PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY query_latency_ms) AS p95_latency
-  FROM healthcare_analytics.encounters_partitioned
-  WHERE encounter_date >= CURRENT_DATE - INTERVAL '30 days'
-  GROUP BY facility_id
+    encounter_id,
+    patient_id,
+    facility_code,
+    HL7_Message_Type,
+    DATEDIFF('minute', encounter_start, encounter_end) AS duration_mins
+  FROM citiustech_healthcare.encounters_raw
+  WHERE data_integrity_flag = 'VALID'
 )
-SELECT * FROM PatientMetrics 
+SELECT 
+  facility_code,
+  COUNT(DISTINCT patient_id) AS total_patients,
+  AVG(duration_mins) AS avg_treatment_time
+FROM CleanedData
+GROUP BY facility_code
 ORDER BY total_patients DESC;`
   },
   metrics: {
-    filename: 'system_health.json',
+    filename: 'swapnil_profile.json',
     icon: Cpu,
     lang: 'json',
     code: `{
-  "engineer": "Swapnil",
-  "experience": "Senior Level",
-  "domain_expertise": {
-    "backend": ["Python", "Java", "SQL", "Microservices"],
-    "data_ai": ["Power BI", "Data Analytics", "GenAI / RAG"],
-    "industry": ["Healthcare Tech", "Enterprise Systems"]
-  },
-  "performance": {
-    "query_speedup": "3.5x",
-    "architecture": "Fault Tolerant",
-    "status": "Ready for Next High-Impact Challenge"
-  }
+  "name": "Swapnil Shelatkar",
+  "title": "Senior Software Engineer & Business Analyst",
+  "company": "CitiusTech",
+  "total_experience": "4.10+ Years",
+  "key_domains": [
+    "Requirement Elicitation & BRD/FRD",
+    "Power BI & SQL Data Analytics",
+    "Healthcare Interoperability (HL7)",
+    "AI Agent & Prompt Engineering"
+  ],
+  "award": "Extra Mile Award Winner"
 }`
   }
 };
 
 export default function Hero() {
-  const [activeTab, setActiveTab] = useState('python');
+  const [activeTab, setActiveTab] = useState('aiAgent');
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -111,34 +117,35 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-electricBlue opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-electricBlue"></span>
               </span>
-              Available for Senior Engineering Roles & Consultative Strategy
+              Sr. Software Engineer @ CitiusTech | 4.10+ Yrs Exp
             </div>
 
             {/* Main Greeting & Title */}
             <h1 className="text-4xl sm:text-6xl lg:text-6xl font-extrabold tracking-tight text-white mb-4">
-              Hi, I'm <span className="gradient-text-blue-orange">Swapnil.</span>
+              Hi, I'm <span className="gradient-text-blue-orange">Swapnil Shelatkar.</span>
             </h1>
 
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-slate-300 mb-6 flex items-center gap-2">
+            <div className="text-xl sm:text-2xl font-bold font-mono text-slate-300 mb-6 flex flex-wrap items-center gap-2">
               <span className="text-electricBlue">&gt;</span>
-              <span className="border-b-2 border-vibrantOrange/80 pb-0.5">Senior Software Engineer</span>
+              <span className="border-b-2 border-vibrantOrange/80 pb-0.5">Senior Software Engineer & Business Analyst</span>
             </div>
 
             {/* Description */}
-            <p className="text-lg sm:text-xl text-slate-300 font-normal leading-relaxed max-w-2xl mb-8">
-              Building scalable software solutions and turning complex problems into simple, practical experiences.
+            <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl mb-8">
+              Performance-driven Senior Software Engineer and Business Analyst with 4.10+ years of experience in Agile environments, requirements elicitation (BRD/FRD), Power BI analytics, SQL data engineering, and AI Agent development.
             </p>
 
             {/* Key Skill Highlights Pills */}
             <div className="flex flex-wrap gap-2 mb-9">
               {[
-                'Software Engineering',
-                'Data Analytics',
+                'Business Analysis',
+                'SQL',
                 'Power BI',
-                'SQL Optimization',
-                'Python',
-                'AI / GenAI',
-                'Healthcare Tech'
+                'Agile & Scrum',
+                'AI Agents & Prompting',
+                'Tableau',
+                'Healthcare Interoperability (HL7)',
+                'BRD / FRD'
               ].map((skill, index) => (
                 <span
                   key={index}
@@ -171,16 +178,16 @@ export default function Hero() {
             {/* Metric snippet bar */}
             <div className="grid grid-cols-3 gap-6 pt-10 mt-10 border-t border-darkBorder/60 w-full">
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white">7+</div>
-                <div className="text-xs text-slate-400 font-sans mt-0.5">Years Engineering</div>
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white">4.10+</div>
+                <div className="text-xs text-slate-400 font-sans mt-0.5">Years Experience</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-electricBlue">99.9%</div>
-                <div className="text-xs text-slate-400 font-sans mt-0.5">System Reliability</div>
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-electricBlue">Extra Mile</div>
+                <div className="text-xs text-slate-400 font-sans mt-0.5">Award Winner</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-vibrantOrange">GenAI</div>
-                <div className="text-xs text-slate-400 font-sans mt-0.5">Driven Workflows</div>
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-vibrantOrange">2 AI</div>
+                <div className="text-xs text-slate-400 font-sans mt-0.5">Agents Created</div>
               </div>
             </div>
           </motion.div>
@@ -202,7 +209,7 @@ export default function Hero() {
                   <div className="w-3 h-3 rounded-full bg-green-500/80" />
                   <span className="text-xs text-slate-400 font-mono ml-2 flex items-center gap-1.5">
                     <Terminal className="w-3.5 h-3.5 text-electricBlue" />
-                    swapnil-dev-workspace
+                    swapnil-citiustech-workspace
                   </span>
                 </div>
 
@@ -260,11 +267,11 @@ export default function Hero() {
               <div className="px-4 py-2.5 bg-darkCard/80 border-t border-darkBorder flex items-center justify-between text-[11px] font-mono text-slate-400">
                 <div className="flex items-center gap-2">
                   <Activity className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-                  <span>Pipeline Status: <span className="text-emerald-400">Active</span></span>
+                  <span>Role: <span className="text-emerald-400">Senior Software Engineer @ CitiusTech</span></span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span>UTF-8</span>
-                  <span className="text-vibrantOrange">Python 3.12 / SQL</span>
+                  <span className="text-vibrantOrange">Python / SQL / Power BI</span>
                 </div>
               </div>
 

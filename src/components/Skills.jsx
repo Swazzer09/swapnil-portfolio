@@ -1,71 +1,69 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  Code2,
+  FileText,
   Database,
   BrainCircuit,
-  Stethoscope,
-  Cloud,
+  Users,
   Cpu,
-  Layers,
-  Sparkles,
   CheckCircle2
 } from 'lucide-react';
 
 const skillCategories = [
   {
-    id: 'engineering',
-    title: 'Software Engineering',
-    icon: Code2,
+    id: 'ba',
+    title: 'Business Analysis & Requirements',
+    icon: FileText,
     accent: 'electricBlue',
     skills: [
-      { name: 'Python', level: 95, detail: 'FastAPI, Django, Scripting' },
-      { name: 'System Architecture', level: 90, detail: 'Microservices, Event-Driven' },
-      { name: 'Node.js / Express', level: 88, detail: 'REST APIs, Async I/O' },
-      { name: 'Java / C#', level: 85, detail: 'OOP, Enterprise Services' },
-      { name: 'API Design & Integration', level: 92, detail: 'Swagger/OpenAPI, GraphQL' },
-      { name: 'Clean Code & Testing', level: 90, detail: 'TDD, PyTest, Design Patterns' }
+      { name: 'Requirement Elicitation', level: 96, detail: 'Stakeholder Interviews & Workshops' },
+      { name: 'BRD / FRD Drafting', level: 95, detail: 'Business & Functional Specifications' },
+      { name: 'Gap Analysis & Process Mapping', level: 92, detail: 'Use Cases & Structural Proposals' },
+      { name: 'UAT Coordination', level: 94, detail: 'End-to-End Test Scenarios & Sign-offs' },
+      { name: 'Vendor Analysis', level: 90, detail: 'Build/Buy Structural Proposals' },
+      { name: 'Scope Definition', level: 92, detail: 'Committee Packs & Risk Mitigation' }
+    ]
+  },
+  {
+    id: 'agile',
+    title: 'Agile Methodology & Management',
+    icon: Users,
+    accent: 'vibrantOrange',
+    skills: [
+      { name: 'Agile & Scrum Facilitation', level: 95, detail: 'Daily Standups, Sprint Planning, Retrospectives' },
+      { name: 'Product Backlog Management', level: 94, detail: 'JIRA & Confluence Workflows' },
+      { name: 'Stakeholder Communication', level: 92, detail: 'RMs, Program Managers, Working Groups' },
+      { name: 'Defect Resolution', level: 90, detail: 'JIRA Bug Tracking & SLA Improvement' },
+      { name: 'Prioritization & Velocity', level: 92, detail: 'Sprint Momentum & Predictability' },
+      { name: 'Design Thinking', level: 88, detail: 'User-Centric Analytical Solutions' }
     ]
   },
   {
     id: 'data',
-    title: 'Data & SQL Analytics',
+    title: 'Data Analytics & Power BI',
     icon: Database,
-    accent: 'vibrantOrange',
+    accent: 'emerald',
     skills: [
-      { name: 'SQL & Database Optimization', level: 96, detail: 'Execution Plans, Indexing, Partitioning' },
-      { name: 'Power BI & DAX', level: 92, detail: 'Complex Measures, Data Models' },
-      { name: 'PostgreSQL & SQL Server', level: 94, detail: 'Stored Procedures, Triggers' },
-      { name: 'ETL Pipeline Engineering', level: 90, detail: 'Data Ingestion, Transformation' },
-      { name: 'Data Warehousing', level: 88, detail: 'Star Schema, Snowflake / Redshift' },
-      { name: 'Python Data Stack', level: 92, detail: 'Pandas, NumPy, Polars' }
+      { name: 'Power BI Dashboarding', level: 95, detail: 'Waterfall, Gauge, Slicers, Matrix Blocks' },
+      { name: 'SQL Querying & Cleaning', level: 94, detail: 'Targeted Filtering & Data Integrity' },
+      { name: 'Tableau', level: 88, detail: 'Data Visualization & Executive Dashboards' },
+      { name: 'Advanced Excel', level: 92, detail: 'Milestone Tracking & Executive Summaries' },
+      { name: 'DAX & Data Modeling', level: 90, detail: 'Resource Allocation & KPI Metrics' },
+      { name: 'Data Mapping', level: 92, detail: 'System Data Mapping & Flowcharts' }
     ]
   },
   {
     id: 'ai',
-    title: 'AI & GenAI Integration',
+    title: 'AI Agents & Prompt Engineering',
     icon: BrainCircuit,
     accent: 'purple',
     skills: [
-      { name: 'LLM & GenAI Pipelines', level: 88, detail: 'OpenAI API, Claude API, Ollama' },
-      { name: 'RAG Architecture', level: 90, detail: 'Retrieval Augmented Generation' },
-      { name: 'Vector Databases', level: 85, detail: 'Pinecone, ChromaDB, PGVector' },
-      { name: 'LangChain & LlamaIndex', level: 88, detail: 'Agentic Workflows & Tool Use' },
-      { name: 'Prompt Engineering', level: 92, detail: 'System Prompting, Few-Shot' },
-      { name: 'Workflow Automation', level: 90, detail: 'AI-assisted Data Classification' }
-    ]
-  },
-  {
-    id: 'healthcare',
-    title: 'Healthcare Tech & Enterprise',
-    icon: Stethoscope,
-    accent: 'emerald',
-    skills: [
-      { name: 'Healthcare Data Systems', level: 92, detail: 'Clinical Aggregations, Analytics' },
-      { name: 'HL7 & FHIR Standards', level: 86, detail: 'Interoperability Pipelines' },
-      { name: 'HIPAA & Security Compliance', level: 90, detail: 'Data Encryption, Audit Logs' },
-      { name: 'EHR Data Processing', level: 88, detail: 'Patient Record Matching' },
-      { name: 'Performance Metrics', level: 94, detail: 'System Latency & Uptime Tracking' }
+      { name: 'AI Agent Development', level: 92, detail: 'Error Resolution Agent, HL7 Email Agent' },
+      { name: 'Prompt Engineering', level: 94, detail: 'Automated Project Kickoff Templates' },
+      { name: 'Gen AI Workflows', level: 90, detail: 'Process Automation & Consistency' },
+      { name: 'Healthcare HL7 Standards', level: 90, detail: 'Clinical Data Interoperability' },
+      { name: 'Documentation & SOPs', level: 95, detail: 'Standard Operating Procedure Files' },
+      { name: 'Git & Version Control', level: 88, detail: 'Code Repository Management' }
     ]
   }
 ];
@@ -89,7 +87,7 @@ export default function Skills() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-darkSurface border border-darkBorder text-xs font-mono text-electricBlue mb-4">
             <Cpu className="w-3.5 h-3.5 text-electricBlue" />
-            <span>TECHNICAL PROFICIENCY</span>
+            <span>CORE COMPETENCIES</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
@@ -97,7 +95,7 @@ export default function Skills() {
           </h2>
 
           <p className="text-slate-400 text-base sm:text-lg">
-            A comprehensive set of tools, frameworks, data engines, and architectural methodologies honed across years of production engineering.
+            A comprehensive set of business analysis methodologies, data visualization platforms, SQL data engines, and AI Agent workflows.
           </p>
         </div>
 
@@ -154,7 +152,7 @@ export default function Skills() {
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-white">{category.title}</h3>
-                    <span className="text-xs text-slate-400 font-mono">Senior-Level Expertise</span>
+                    <span className="text-xs text-slate-400 font-mono">Senior Level Proficiency</span>
                   </div>
                 </div>
 

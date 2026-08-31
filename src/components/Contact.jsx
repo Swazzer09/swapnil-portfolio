@@ -7,7 +7,7 @@ import {
   MessageSquare,
   CheckCircle2,
   Linkedin,
-  Github,
+  Phone,
   MapPin,
   Clock,
   ArrowRight
@@ -76,7 +76,7 @@ export default function Contact() {
           </h2>
 
           <p className="text-slate-400 text-base sm:text-lg">
-            Have a project in mind, want to discuss software engineering, data analytics, SQL optimizations, or GenAI integrations? Send a message below!
+            Have a project in mind or want to discuss business analysis, SQL data engineering, Power BI, AI Agents, or healthcare tech? Send a message below!
           </p>
         </div>
 
@@ -93,9 +93,9 @@ export default function Contact() {
             <div className="bg-darkSurface/80 border border-darkBorder p-8 rounded-2xl backdrop-blur-xl space-y-6 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-vibrantOrange/5 rounded-bl-full pointer-events-none" />
 
-              <h3 className="text-2xl font-bold text-white mb-2">Direct Channels</h3>
+              <h3 className="text-2xl font-bold text-white mb-2">Direct Contact</h3>
               <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">
-                Feel free to reach out directly through email or professional networks. I'm always open to discussing new technical opportunities and architecture solutions.
+                Feel free to reach out directly through email, phone, or LinkedIn. Open to senior engineering, business analyst, and data strategy opportunities.
               </p>
 
               {/* Channel List */}
@@ -115,17 +115,20 @@ export default function Contact() {
                   </div>
                 </a>
 
-                <div className="flex items-center gap-4 p-4 rounded-xl bg-darkCard border border-darkBorder">
-                  <div className="p-3 rounded-lg bg-darkBg text-vibrantOrange">
-                    <MapPin className="w-5 h-5" />
+                <a
+                  href="tel:+918779697298"
+                  className="flex items-center gap-4 p-4 rounded-xl bg-darkCard border border-darkBorder hover:border-vibrantOrange/50 transition-colors group"
+                >
+                  <div className="p-3 rounded-lg bg-darkBg text-vibrantOrange group-hover:text-electricBlue transition-colors">
+                    <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-mono text-slate-400">Location</div>
-                    <div className="text-sm font-semibold text-white">
-                      Tech Hub / Remote Available
+                    <div className="text-xs font-mono text-slate-400">Phone Number</div>
+                    <div className="text-sm font-semibold text-white group-hover:text-vibrantOrange transition-colors">
+                      +91-8779697298
                     </div>
                   </div>
-                </div>
+                </a>
 
                 <div className="flex items-center gap-4 p-4 rounded-xl bg-darkCard border border-darkBorder">
                   <div className="p-3 rounded-lg bg-darkBg text-emerald-400">
@@ -145,23 +148,13 @@ export default function Contact() {
                 <div className="text-xs font-mono text-slate-400 mb-3">Professional Profiles</div>
                 <div className="flex items-center gap-3">
                   <a
-                    href="https://linkedin.com"
+                    href="https://linkedin.com/in/swapnil-shelatkar"
                     target="_blank"
                     rel="noreferrer"
                     className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-darkCard border border-darkBorder text-slate-300 hover:text-white hover:border-electricBlue transition-all text-xs font-mono"
                   >
                     <Linkedin className="w-4 h-4 text-electricBlue" />
-                    <span>LinkedIn</span>
-                  </a>
-
-                  <a
-                    href="https://github.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-darkCard border border-darkBorder text-slate-300 hover:text-white hover:border-vibrantOrange transition-all text-xs font-mono"
-                  >
-                    <Github className="w-4 h-4 text-vibrantOrange" />
-                    <span>GitHub</span>
+                    <span>linkedin.com/in/swapnil-shelatkar</span>
                   </a>
                 </div>
               </div>
@@ -180,7 +173,7 @@ export default function Contact() {
             <div className="bg-darkSurface/90 border border-darkBorder p-8 rounded-2xl backdrop-blur-xl shadow-2xl relative">
               <h3 className="text-2xl font-bold text-white mb-2">Send a Message</h3>
               <p className="text-xs sm:text-sm text-slate-400 mb-6">
-                Fill out the fields below and I'll get back to you promptly.
+                Fill out the fields below and I'll get back to you promptly. Submissions save directly to Supabase!
               </p>
 
               {submitted ? (
@@ -238,7 +231,7 @@ export default function Contact() {
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-                      placeholder="Senior Engineering / Strategy Inquiry"
+                      placeholder="Senior Engineering / Business Analysis Inquiry"
                       className="w-full px-4 py-3 rounded-xl bg-darkBg border border-darkBorder text-slate-100 placeholder-slate-600 focus:outline-none focus:border-electricBlue focus:ring-1 focus:ring-electricBlue transition-all text-sm"
                     />
                   </div>
@@ -253,7 +246,7 @@ export default function Contact() {
                       rows={5}
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Tell me about your project, team goals, or technical challenges..."
+                      placeholder="Tell me about your project, team goals, or technical requirements..."
                       className="w-full px-4 py-3 rounded-xl bg-darkBg border border-darkBorder text-slate-100 placeholder-slate-600 focus:outline-none focus:border-electricBlue focus:ring-1 focus:ring-electricBlue transition-all text-sm resize-none"
                     />
                   </div>

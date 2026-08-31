@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ExternalLink,
-  Github,
   Layers,
   Sparkles,
   Database,
@@ -11,93 +10,60 @@ import {
   Code2,
   X,
   CheckCircle,
-  ArrowRight
+  ArrowRight,
+  Bot,
+  BarChart3,
+  FileText
 } from 'lucide-react';
 
 const projects = [
   {
     id: 1,
-    title: 'Healthcare Clinical Analytics & Data Pipeline',
-    category: 'Healthcare & Analytics',
-    categoryKey: 'healthcare',
-    description: 'High-throughput enterprise healthcare ETL pipeline processing patient encounter metrics with automated SQL aggregations and HIPAA-compliant data streaming.',
-    longDescription: 'Engineered a resilient, scalable healthcare data ingestion pipeline that processes over 50M+ annual patient encounter records across multiple hospital networks. Optimized complex SQL queries to reduce executive reporting generation times from hours to under 3 seconds.',
-    tech: ['Python', 'PostgreSQL', 'SQL Server', 'Power BI', 'Docker', 'FHIR'],
-    metrics: ['3.5x Faster Queries', '50M+ Records', '99.99% Uptime'],
-    demoUrl: '#',
-    githubUrl: '#',
-    accent: 'from-blue-600 to-electricBlue',
-    borderColor: 'group-hover:border-electricBlue/60'
-  },
-  {
-    id: 2,
-    title: 'GenAI Enterprise Knowledge RAG Engine',
-    category: 'GenAI / AI',
-    categoryKey: 'genai',
-    description: 'Autonomous Retrieval-Augmented Generation (RAG) system enabling natural language querying over technical documentation and internal SQL databases.',
-    longDescription: 'Designed an enterprise-grade AI knowledge search agent using Python, LangChain, and vector embeddings. Features hybrid semantic search, custom prompt engineering, and automated SQL query generation with strict security guardrails.',
-    tech: ['Python', 'OpenAI API', 'LangChain', 'Pinecone', 'FastAPI', 'React'],
-    metrics: ['85% Support Ticket Reduction', '<850ms Response', '98% Precision'],
-    demoUrl: '#',
-    githubUrl: '#',
+    title: 'AI Agent Suite & Prompt Engineering Automation',
+    category: 'AI & Gen AI',
+    categoryKey: 'ai',
+    description: 'Created 2 specialized AI Agents (Error Resolution Agent & HL7 Business Email Agent) and AI-powered prompt templates to semi-automate project kickoff communications.',
+    longDescription: 'Engineered custom AI Agents and structured prompt templates to streamline technical workflow communications. The Error Resolution Agent assists in rapid defect triage, while the HL7 Business Email Agent semi-automates project kickoff email generation, improving communication consistency and significantly reducing manual effort.',
+    tech: ['AI Agents', 'Gen AI', 'Prompt Engineering', 'Python', 'HL7 Standards'],
+    metrics: ['2 AI Agents Built', 'High Effort Reduction', '100% Consistent Emails'],
     accent: 'from-purple-600 to-electricBlue',
     borderColor: 'group-hover:border-purple-500/60'
   },
   {
-    id: 3,
-    title: 'Enterprise Power BI Executive Dashboard Suite',
-    category: 'Healthcare & Analytics',
-    categoryKey: 'healthcare',
-    description: 'Interactive C-suite executive dashboard suite featuring complex DAX calculations, real-time KPI tracking, and automated scheduled SQL refreshes.',
-    longDescription: 'Created a suite of high-impact Power BI reporting models powered by complex DAX measures, automated ETL routines, and star-schema relational design. Empowered healthcare executives to make data-driven staffing and financial allocations.',
-    tech: ['Power BI', 'DAX', 'SQL Server', 'Data Modeling', 'Azure Data Factory'],
-    metrics: ['200+ Active Users', 'Real-Time Sync', 'Zero Downtime'],
-    demoUrl: '#',
-    githubUrl: '#',
+    id: 2,
+    title: 'Sales Analysis & Healthcare Data Billing Dashboard',
+    category: 'Data Analytics & Power BI',
+    categoryKey: 'analytics',
+    description: 'Interactive Power BI analytics suite with design thinking visualizations (Waterfall, Gauge, Slicers, Trend Analysis, Matrix) backed by targeted SQL data cleaning algorithms.',
+    longDescription: 'Developed customized analytical reporting platforms and interactive Power BI dashboard models. Applied SQL-based data cleaning and targeted filtering algorithms on extensive, multi-layered data arrays to secure end-to-end data integrity and verify the reliability of underlying leadership insights.',
+    tech: ['Power BI', 'SQL', 'Tableau', 'Advanced Excel', 'DAX', 'Data Cleaning'],
+    metrics: ['SQL Data Integrity', 'Interactive Visuals', 'Resource Allocation'],
     accent: 'from-vibrantOrange to-amber-500',
     borderColor: 'group-hover:border-vibrantOrange/60'
   },
   {
-    id: 4,
-    title: 'Distributed Microservice Task Orchestrator',
-    category: 'Full Stack',
-    categoryKey: 'fullstack',
-    description: 'Event-driven backend service architecture managing distributed background jobs, retry strategies, and real-time WebSocket client notifications.',
-    longDescription: 'Built a high-performance distributed task execution platform handling asynchronous workflow orchestration, rate limiting, and fault recovery for enterprise backend services.',
-    tech: ['Python', 'Node.js', 'Redis', 'RabbitMQ', 'PostgreSQL', 'Docker'],
-    metrics: ['100k+ Daily Jobs', '<10ms Latency', 'Fault-Tolerant'],
-    demoUrl: '#',
-    githubUrl: '#',
+    id: 3,
+    title: 'Healthcare Interoperability & HL7 System Mapping',
+    category: 'Healthcare Tech & HL7',
+    categoryKey: 'healthcare',
+    description: 'Process integration, system data mapping, and Standard Operating Procedure (SOP) documentation advancing healthcare interoperability on HL7 platforms.',
+    longDescription: 'Assisted in requirement gathering, process integration, and system data mapping to advance healthcare interoperability across standard platforms utilizing HL7 standards. Documented comprehensive Standard Operating Procedures (SOPs), functional spec files, and system flow charts while leading UAT bug detection.',
+    tech: ['HL7 Standards', 'Data Mapping', 'SOP Files', 'UAT Coordination', 'System Flowcharts'],
+    metrics: ['Healthcare Interoperability', 'Award-Winning UAT', 'Comprehensive SOPs'],
     accent: 'from-emerald-500 to-electricBlue',
     borderColor: 'group-hover:border-emerald-400/60'
   },
   {
-    id: 5,
-    title: 'Intelligent SQL Query Optimizer & Profiler',
-    category: 'GenAI / AI',
-    categoryKey: 'genai',
-    description: 'Developer tool that analyzes SQL execution plans, detects missing indexes, and recommends query refactoring using AI models.',
-    longDescription: 'Created an internal engineering tool combining static AST parsing with AI model recommendations to automatically identify slow database queries and suggest optimized indexes and partitioning schemes.',
-    tech: ['Python', 'SQL Parser', 'LLM API', 'React', 'Tailwind CSS'],
-    metrics: ['40% Query Optimization', 'Instant Index Advice', '100% Automated'],
-    demoUrl: '#',
-    githubUrl: '#',
-    accent: 'from-electricBlue to-vibrantOrange',
+    id: 4,
+    title: 'Vendor Product Analysis & Structural Proposals',
+    category: 'Business Analysis',
+    categoryKey: 'ba',
+    description: 'Objective structural proposals steering critical build/buy decisions, core system integration architecture, and committee pack deliverables at CitiusTech.',
+    longDescription: 'Analyzed vendor products and authored objective structural proposals to steer critical build/buy decisions for core system enhancements. Prepared detailed committee packs and delivered regular progress reports highlighting overall status, project velocity, risks, dependencies, and mitigation strategies.',
+    tech: ['Vendor Analysis', 'BRD / FRD', 'Build/Buy Strategy', 'Committee Packs', 'JIRA'],
+    metrics: ['Build/Buy Proposals', 'Steering Committee Packs', 'Risk Mitigation'],
+    accent: 'from-blue-600 to-electricBlue',
     borderColor: 'group-hover:border-electricBlue/60'
-  },
-  {
-    id: 6,
-    title: 'Real-Time Telemetry & Alerting Platform',
-    category: 'Full Stack',
-    categoryKey: 'fullstack',
-    description: 'Full-stack infrastructure telemetry tool displaying server metrics, database connection pools, and anomaly detection alerts.',
-    longDescription: 'Engineered a unified monitoring dashboard that aggregates backend logs, memory usage, database locking metrics, and throughput graphs into a single glassmorphism UI.',
-    tech: ['React', 'Node.js', 'TimescaleDB', 'Tailwind CSS', 'WebSockets'],
-    metrics: ['Sub-second Telemetry', 'Custom Alert Rules', 'Zero Overhead'],
-    demoUrl: '#',
-    githubUrl: '#',
-    accent: 'from-blue-500 to-purple-600',
-    borderColor: 'group-hover:border-blue-400/60'
   }
 ];
 
@@ -121,15 +87,15 @@ export default function Projects() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-darkSurface border border-darkBorder text-xs font-mono text-electricBlue mb-4">
             <Layers className="w-3.5 h-3.5 text-vibrantOrange" />
-            <span>FEATURED WORK</span>
+            <span>FEATURED PROJECTS & INITIATIVES</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Projects & <span className="gradient-text-blue-orange">Architectures</span>
+            Key Projects & <span className="gradient-text-blue-orange">AI Solutions</span>
           </h2>
 
           <p className="text-slate-400 text-base sm:text-lg">
-            A curated showcase of scalable software systems, data engineering pipelines, GenAI applications, and analytical solutions.
+            A showcase of AI Agent engineering, Power BI analytical dashboards, SQL data cleaning, and healthcare interoperability initiatives.
           </p>
         </div>
 
@@ -137,9 +103,10 @@ export default function Projects() {
         <div className="flex flex-wrap justify-center items-center gap-3 mb-12">
           {[
             { label: 'All Projects', key: 'all' },
-            { label: 'Full Stack & Engineering', key: 'fullstack' },
-            { label: 'GenAI & AI Systems', key: 'genai' },
-            { label: 'Healthcare & Analytics', key: 'healthcare' }
+            { label: 'AI & Gen AI Agents', key: 'ai' },
+            { label: 'Analytics & Power BI', key: 'analytics' },
+            { label: 'Healthcare & HL7', key: 'healthcare' },
+            { label: 'Business Analysis', key: 'ba' }
           ].map(filter => (
             <button
               key={filter.key}
@@ -158,7 +125,7 @@ export default function Projects() {
         {/* Projects Cards Grid */}
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 gap-8"
         >
           <AnimatePresence>
             {filteredProjects.map((project) => (
@@ -170,7 +137,7 @@ export default function Projects() {
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.4 }}
                 onClick={() => setSelectedProject(project)}
-                className={`group cursor-pointer rounded-2xl bg-darkCard/80 border border-darkBorder ${project.borderColor} p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-card-hover relative overflow-hidden backdrop-blur-xl`}
+                className={`group cursor-pointer rounded-2xl bg-darkCard/80 border border-darkBorder ${project.borderColor} p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-card-hover relative overflow-hidden backdrop-blur-xl`}
               >
                 {/* Subtle Card Ambient Glow Header */}
                 <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${project.accent}`} />
@@ -185,12 +152,12 @@ export default function Projects() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-electricBlue transition-colors line-clamp-2">
+                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-electricBlue transition-colors">
                     {project.title}
                   </h3>
 
                   {/* Short Description */}
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6 line-clamp-3">
+                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">
                     {project.description}
                   </p>
 
@@ -216,7 +183,7 @@ export default function Projects() {
 
                   {/* View Details Link */}
                   <div className="flex items-center gap-1 text-xs font-mono font-semibold text-electricBlue group-hover:text-vibrantOrange transition-colors">
-                    <span>View Architecture Details</span>
+                    <span>View Project Details</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -262,7 +229,7 @@ export default function Projects() {
 
                 {/* Key Achievements */}
                 <div className="mb-6 bg-darkBg p-4 rounded-xl border border-darkBorder">
-                  <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-3">Impact & Performance Metrics</h4>
+                  <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-3">Key Highlights & Metrics</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {selectedProject.metrics.map((m, idx) => (
                       <div key={idx} className="flex items-center gap-2 text-xs font-mono text-emerald-400 font-bold">
@@ -275,7 +242,7 @@ export default function Projects() {
 
                 {/* Technologies */}
                 <div className="mb-8">
-                  <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-3">Technologies & Frameworks</h4>
+                  <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-3">Technologies & Methodology</h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.tech.map((t, i) => (
                       <span key={i} className="text-xs font-mono px-3 py-1 rounded-md bg-darkCard text-slate-200 border border-darkBorder">
@@ -292,7 +259,7 @@ export default function Projects() {
                     onClick={() => setSelectedProject(null)}
                     className="px-6 py-2.5 rounded-full bg-gradient-to-r from-electricBlue to-vibrantOrange text-black font-bold text-sm inline-flex items-center gap-2 shadow-glow-blue"
                   >
-                    <span>Discuss Similar Solution</span>
+                    <span>Discuss Requirements & Strategy</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>

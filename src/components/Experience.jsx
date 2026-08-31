@@ -5,60 +5,63 @@ import {
   Calendar,
   MapPin,
   CheckCircle2,
-  TrendingUp,
-  Award,
-  ChevronRight
+  ChevronRight,
+  Award
 } from 'lucide-react';
 
 const experiences = [
   {
     role: 'Senior Software Engineer',
-    company: 'Enterprise Health & Tech Solutions',
-    period: '2022 - Present',
-    location: 'Remote / Hybrid',
-    badge: 'Current Role',
+    company: 'CitiusTech',
+    period: '10/2024 – Present',
+    location: 'Mumbai / Hybrid',
+    badge: 'Current Senior Role',
     accentColor: 'border-l-electricBlue',
     iconBg: 'bg-electricBlue/20 text-electricBlue',
-    description: 'Leading backend system design, database query optimization, and data integration pipelines across healthcare and enterprise analytics platforms.',
+    description: 'Leading requirements elicitation, vendor build/buy structural proposals, UAT coordination, and steering committee reporting for enterprise systems.',
     highlights: [
-      'Architected high-throughput clinical data pipelines processing over 50M+ annual patient records with HIPAA compliance.',
-      'Reduced database query response latencies by up to 70% through deep SQL execution plan profiling, partitioning, and indexing strategies.',
-      'Pioneered internal GenAI & RAG workflows using Python and vector search to automate document intelligence and query resolution.',
-      'Developed interactive C-suite Power BI dashboards powered by complex DAX measures and automated SQL ETL pipelines.'
+      'Elicited, documented, and validated complex business requirements from Relationship Managers (RMs) and front-office stakeholders into user stories, acceptance criteria, and comprehensive BRDs.',
+      'Analyzed vendor products and authored objective structural proposals to steer critical build/buy decisions for core system enhancements.',
+      'Designed end-to-end test scenarios and coordinated comprehensive UAT activities with baseline users for functional sign-off prior to deployment.',
+      'Prepared detailed committee packs and delivered progress reports to Project Managers, working groups, and steering committees highlighting velocity, risks, and mitigation strategies.',
+      'Facilitated core Scrum ceremonies (daily stand-ups, sprint planning, reviews, retrospectives) while coaching team members on JIRA, Confluence, and Agile best practices.'
     ],
-    skills: ['Python', 'SQL Optimization', 'Power BI', 'GenAI', 'Healthcare Tech', 'System Design']
-  },
-  {
-    role: 'Software Engineer - Data & Systems',
-    company: 'DataMetrics Technologies',
-    period: '2019 - 2022',
-    location: 'On-site',
-    badge: '3 Years',
-    accentColor: 'border-l-vibrantOrange',
-    iconBg: 'bg-vibrantOrange/20 text-vibrantOrange',
-    description: 'Engineered core RESTful backend microservices, SQL relational schemas, and analytical data marts.',
-    highlights: [
-      'Built automated data ingestion pipelines handling multi-source relational databases and legacy file formats.',
-      'Optimized SQL Server stored procedures and views, delivering a 3x speedup for end-of-month financial reporting.',
-      'Collaborated closely with cross-functional product managers and data analysts to deliver customized BI reporting solutions.'
-    ],
-    skills: ['SQL Server', 'Python', 'ETL Pipelines', 'Data Analytics', 'REST APIs', 'PostgreSQL']
+    skills: ['Requirements Elicitation', 'BRD / FRD', 'Vendor Analysis', 'UAT Coordination', 'Committee Packs', 'Scrum & JIRA']
   },
   {
     role: 'Software Engineer',
-    company: 'Innovate Tech Solutions',
-    period: '2017 - 2019',
-    location: 'On-site',
+    company: 'CitiusTech',
+    period: '10/2022 – 10/2024',
+    location: 'Mumbai / Hybrid',
     badge: '2 Years',
+    accentColor: 'border-l-vibrantOrange',
+    iconBg: 'bg-vibrantOrange/20 text-vibrantOrange',
+    description: 'Gathered functional requirements, built interactive Power BI dashboards, applied SQL data cleaning, and managed JIRA backlog refinement.',
+    highlights: [
+      'Gathered functional requirements through structured stakeholder interviews & workshops, translating client needs into prioritized product backlog items in JIRA.',
+      'Designed highly interactive Power BI dashboards applying design thinking across complex visualizations (Waterfall, Gauge, Slicers, Trend Analysis, Matrix) for resource allocation.',
+      'Applied SQL-based data cleaning and targeted filtering algorithms on extensive, multi-layered data arrays to secure data integrity and leadership insights.',
+      'Tracked, managed, and resolved defects via JIRA workflows, actively driving down time-to-resolution for critical software bugs.',
+      'Operated as a self-starter fulfilling analytical and project coordination mandates under high-pressure conditions and tight delivery timelines.'
+    ],
+    skills: ['Power BI', 'SQL Data Cleaning', 'Product Backlog', 'JIRA Workflows', 'Design Thinking', 'DAX']
+  },
+  {
+    role: 'Trainee Software Engineer',
+    company: 'CitiusTech',
+    period: '09/2021 – 10/2022',
+    location: 'Mumbai / On-site',
+    badge: '1 Year 2 Months',
     accentColor: 'border-l-purple-500',
     iconBg: 'bg-purple-500/20 text-purple-400',
-    description: 'Developed web applications, database schemas, and unit testing automation suites for client projects.',
+    description: 'Advanced healthcare interoperability using HL7 standards, authored system SOPs, and supported UAT data validation.',
     highlights: [
-      'Developed modular full-stack application features using modern JavaScript frameworks and Python backends.',
-      'Implemented automated unit and integration tests using PyTest, achieving over 90% code coverage.',
-      'Participated in agile sprints, code reviews, and system documentation.'
+      'Assisted in requirement gathering, process integration, and system data mapping to advance healthcare interoperability across standard platforms using HL7 standards.',
+      'Documented comprehensive Standard Operating Procedures (SOPs), functional spec files, and system flow charts to preserve operational consistency.',
+      'Supported UAT planning and data validation activities, proactively intercepting system anomalies early and earning internal corporate recognition for bug detection.',
+      'Utilized MS Excel and Power BI to continuously monitor major project milestones and compile executive progress summaries for management.'
     ],
-    skills: ['Python', 'JavaScript', 'SQL', 'Git', 'Agile Methodology']
+    skills: ['HL7 Standards', 'Healthcare Interoperability', 'Data Mapping', 'SOP Files', 'UAT Data Validation', 'Excel & Power BI']
   }
 ];
 
@@ -74,7 +77,7 @@ export default function Experience() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-darkSurface border border-darkBorder text-xs font-mono text-electricBlue mb-4">
             <Briefcase className="w-3.5 h-3.5 text-electricBlue" />
-            <span>CAREER PATH</span>
+            <span>CAREER JOURNEY</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
@@ -82,7 +85,7 @@ export default function Experience() {
           </h2>
 
           <p className="text-slate-400 text-base sm:text-lg">
-            A proven track record of engineering resilient software systems, optimizing SQL data architecture, and driving operational excellence.
+            4.10+ years of progressive growth at CitiusTech bridging business stakeholders with technical delivery teams across Agile workflows.
           </p>
         </div>
 
