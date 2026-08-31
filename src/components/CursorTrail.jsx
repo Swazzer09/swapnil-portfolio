@@ -12,11 +12,11 @@ export default function CursorTrail() {
     let history = [];
     let sparkles = [];
     
-    // Target mouse position and smoothed lerp position for slower, fluid motion
+    // Target mouse/touch position and smoothed lerp position
     let targetMouse = { x: -100, y: -100 };
     let smoothMouse = { x: -100, y: -100, lastX: -100, lastY: -100 };
     
-    const MAX_POINTS = 38; // Longer, softer trailing history
+    const MAX_POINTS = 38; // Soft, smooth trailing length
 
     const handleResize = () => {
       canvas.width = window.innerWidth;
@@ -26,18 +26,43 @@ export default function CursorTrail() {
     handleResize();
     window.addEventListener('resize', handleResize);
 
+    // Desktop Mouse Event
     const handleMouseMove = (e) => {
       targetMouse.x = e.clientX;
       targetMouse.y = e.clientY;
     };
 
+    // Mobile Touch Start Event
+    const handleTouchStart = (e) => {
+      if (e.touches && e.touches[0]) {
+        const touchX = e.touches[0].clientX;
+        const touchY = e.touches[0].clientY;
+        targetMouse.x = touchX;
+        targetMouse.y = touchY;
+        smoothMouse.x = touchX;
+        smoothMouse.y = touchY;
+        smoothMouse.lastX = touchX;
+        smoothMouse.lastY = touchY;
+      }
+    };
+
+    // Mobile Touch Swipe Event
+    const handleTouchMove = (e) => {
+      if (e.touches && e.touches[0]) {
+        targetMouse.x = e.touches[0].clientX;
+        targetMouse.y = e.touches[0].clientY;
+      }
+    };
+
     window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
 
     const render = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Smooth lerp movement (slower, fluid follow speed)
-      const lerpFactor = 0.18; // Slower inertia for graceful motion
+      // Smooth lerp movement for fluid inertia
+      const lerpFactor = 0.18;
       smoothMouse.x += (targetMouse.x - smoothMouse.x) * lerpFactor;
       smoothMouse.y += (targetMouse.y - smoothMouse.y) * lerpFactor;
 
@@ -65,7 +90,7 @@ export default function CursorTrail() {
 
       // Age history points slowly
       for (let i = 0; i < history.length; i++) {
-        history[i].age += 0.6; // Slower decay rate
+        history[i].age += 0.6;
       }
       history = history.filter(p => p.age < MAX_POINTS);
 
@@ -75,17 +100,17 @@ export default function CursorTrail() {
           x: smoothMouse.x + (Math.random() - 0.5) * 12,
           y: smoothMouse.y + (Math.random() - 0.5) * 12,
           vx: -dx * 0.08 + (Math.random() - 0.5) * 0.6,
-          vy: -dy * 0.08 + (Math.random() - 0.5) * 0.6 - 0.2, // Gentle upward float
+          vy: -dy * 0.08 + (Math.random() - 0.5) * 0.6 - 0.2,
           size: Math.random() * 2 + 1,
           alpha: 0.8,
-          decay: Math.random() * 0.015 + 0.01 // Slower particle dissolve
+          decay: Math.random() * 0.015 + 0.01
         });
       }
 
       // 1. Draw Softer, Silky Smooth Cyan Ribbon Trail
       if (history.length > 2) {
         ctx.save();
-        ctx.shadowBlur = 24; // Softer ambient glow
+        ctx.shadowBlur = 24;
         ctx.shadowColor = 'rgba(0, 240, 255, 0.7)';
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
@@ -141,7 +166,7 @@ export default function CursorTrail() {
         const pt = history[i];
         if (!pt || pt.speed < 2) continue;
 
-        const alpha = Math.max(0, (1 - i / history.length) * 0.45); // Softer, subtler chevrons
+        const alpha = Math.max(0, (1 - i / history.length) * 0.45);
         const size = Math.max(3, 12 - i * 0.3);
 
         ctx.save();
@@ -196,6 +221,8 @@ export default function CursorTrail() {
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTouchMove);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
