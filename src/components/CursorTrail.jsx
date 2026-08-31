@@ -11,8 +11,12 @@ export default function CursorTrail() {
     let animationFrameId;
     let history = [];
     let sparkles = [];
-    let mouse = { x: -100, y: -100, lastX: -100, lastY: -100, vx: 0, vy: 0 };
-    const MAX_POINTS = 24;
+    
+    // Target mouse position and smoothed lerp position for slower, fluid motion
+    let targetMouse = { x: -100, y: -100 };
+    let smoothMouse = { x: -100, y: -100, lastX: -100, lastY: -100 };
+    
+    const MAX_POINTS = 38; // Longer, softer trailing history
 
     const handleResize = () => {
       canvas.width = window.innerWidth;
@@ -23,38 +27,8 @@ export default function CursorTrail() {
     window.addEventListener('resize', handleResize);
 
     const handleMouseMove = (e) => {
-      const x = e.clientX;
-      const y = e.clientY;
-      const dx = x - (mouse.lastX || x);
-      const dy = y - (mouse.lastY || y);
-      const speed = Math.sqrt(dx * dx + dy * dy);
-      const angle = Math.atan2(dy, dx);
-
-      mouse.vx = dx;
-      mouse.vy = dy;
-      mouse.x = x;
-      mouse.y = y;
-      mouse.lastX = x;
-      mouse.lastY = y;
-
-      // Append new position to continuous trail history
-      history.unshift({ x, y, dx, dy, speed, angle, age: 0 });
-      if (history.length > MAX_POINTS) history.pop();
-
-      // Spawn swift glowing sparkles along the movement line
-      if (speed > 2) {
-        for (let i = 0; i < 2; i++) {
-          sparkles.push({
-            x: x + (Math.random() - 0.5) * 10,
-            y: y + (Math.random() - 0.5) * 10,
-            vx: -dx * 0.15 + (Math.random() - 0.5) * 1.2,
-            vy: -dy * 0.15 + (Math.random() - 0.5) * 1.2,
-            size: Math.random() * 2.5 + 1.5,
-            alpha: 1,
-            decay: Math.random() * 0.04 + 0.03
-          });
-        }
-      }
+      targetMouse.x = e.clientX;
+      targetMouse.y = e.clientY;
     };
 
     window.addEventListener('mousemove', handleMouseMove);
@@ -62,85 +36,140 @@ export default function CursorTrail() {
     const render = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Age history points
-      for (let i = 0; i < history.length; i++) {
-        history[i].age += 1;
+      // Smooth lerp movement (slower, fluid follow speed)
+      const lerpFactor = 0.18; // Slower inertia for graceful motion
+      smoothMouse.x += (targetMouse.x - smoothMouse.x) * lerpFactor;
+      smoothMouse.y += (targetMouse.y - smoothMouse.y) * lerpFactor;
+
+      const dx = smoothMouse.x - smoothMouse.lastX;
+      const dy = smoothMouse.y - smoothMouse.lastY;
+      const speed = Math.sqrt(dx * dx + dy * dy);
+      const angle = Math.atan2(dy, dx);
+
+      smoothMouse.lastX = smoothMouse.x;
+      smoothMouse.lastY = smoothMouse.y;
+
+      // Add smoothed point if moving
+      if (speed > 0.1 || history.length > 0) {
+        history.unshift({
+          x: smoothMouse.x,
+          y: smoothMouse.y,
+          dx,
+          dy,
+          speed,
+          angle,
+          age: 0
+        });
+        if (history.length > MAX_POINTS) history.pop();
       }
 
-      // Remove expired points
+      // Age history points slowly
+      for (let i = 0; i < history.length; i++) {
+        history[i].age += 0.6; // Slower decay rate
+      }
       history = history.filter(p => p.age < MAX_POINTS);
 
-      // 1. Draw Smooth Glowing Swift Ribbon Trail
+      // Spawn soft floating cyan sparkles along movement
+      if (speed > 1 && Math.random() < 0.6) {
+        sparkles.push({
+          x: smoothMouse.x + (Math.random() - 0.5) * 12,
+          y: smoothMouse.y + (Math.random() - 0.5) * 12,
+          vx: -dx * 0.08 + (Math.random() - 0.5) * 0.6,
+          vy: -dy * 0.08 + (Math.random() - 0.5) * 0.6 - 0.2, // Gentle upward float
+          size: Math.random() * 2 + 1,
+          alpha: 0.8,
+          decay: Math.random() * 0.015 + 0.01 // Slower particle dissolve
+        });
+      }
+
+      // 1. Draw Softer, Silky Smooth Cyan Ribbon Trail
       if (history.length > 2) {
         ctx.save();
-        ctx.shadowBlur = 18;
-        ctx.shadowColor = '#00F0FF';
+        ctx.shadowBlur = 24; // Softer ambient glow
+        ctx.shadowColor = 'rgba(0, 240, 255, 0.7)';
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
-        // Draw multiple glowing layers for depth
-        for (let layer = 0; layer < 2; layer++) {
-          const isOuter = layer === 0;
-          ctx.beginPath();
-          ctx.moveTo(history[0].x, history[0].y);
-
-          for (let i = 1; i < history.length - 1; i++) {
-            const xc = (history[i].x + history[i + 1].x) / 2;
-            const yc = (history[i].y + history[i + 1].y) / 2;
-            ctx.quadraticCurveTo(history[i].x, history[i].y, xc, yc);
-          }
-
-          // Create smooth fading gradient along the path
-          const grad = ctx.createLinearGradient(
-            history[0].x, history[0].y,
-            history[history.length - 1].x, history[history.length - 1].y
-          );
-          grad.addColorStop(0, isOuter ? 'rgba(0, 240, 255, 0.9)' : 'rgba(255, 255, 255, 1)');
-          grad.addColorStop(0.5, isOuter ? 'rgba(0, 240, 255, 0.4)' : 'rgba(0, 240, 255, 0.7)');
-          grad.addColorStop(1, 'rgba(0, 240, 255, 0)');
-
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = isOuter ? 6 : 2;
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      // 2. Draw Swift Chevron / Motion Arrow Accents along the trajectory
-      for (let i = 0; i < history.length; i += 3) {
-        const pt = history[i];
-        if (!pt || pt.speed < 4) continue;
-
-        const alpha = Math.max(0, 1 - i / history.length);
-        const size = Math.max(4, 14 - i * 0.5);
-
-        ctx.save();
-        ctx.translate(pt.x, pt.y);
-        ctx.rotate(pt.angle + Math.PI / 2); // Point forward along movement
-
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = '#00F0FF';
-        ctx.strokeStyle = `rgba(0, 240, 255, ${alpha * 0.85})`;
-        ctx.lineWidth = 2;
-        ctx.fillStyle = `rgba(0, 240, 255, ${alpha * 0.2})`;
-
-        // Chevron V shape
+        // Outer soft glow layer
         ctx.beginPath();
-        ctx.moveTo(-size / 1.8, size / 1.5);
-        ctx.lineTo(0, 0);
-        ctx.lineTo(size / 1.8, size / 1.5);
+        ctx.moveTo(history[0].x, history[0].y);
+
+        for (let i = 1; i < history.length - 1; i++) {
+          const xc = (history[i].x + history[i + 1].x) / 2;
+          const yc = (history[i].y + history[i + 1].y) / 2;
+          ctx.quadraticCurveTo(history[i].x, history[i].y, xc, yc);
+        }
+
+        const grad = ctx.createLinearGradient(
+          history[0].x, history[0].y,
+          history[history.length - 1].x, history[history.length - 1].y
+        );
+        grad.addColorStop(0, 'rgba(0, 240, 255, 0.65)');
+        grad.addColorStop(0.4, 'rgba(0, 240, 255, 0.35)');
+        grad.addColorStop(0.8, 'rgba(0, 240, 255, 0.12)');
+        grad.addColorStop(1, 'rgba(0, 240, 255, 0)');
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 7;
+        ctx.stroke();
+
+        // Inner soft white-cyan core line
+        ctx.beginPath();
+        ctx.moveTo(history[0].x, history[0].y);
+        for (let i = 1; i < history.length - 1; i++) {
+          const xc = (history[i].x + history[i + 1].x) / 2;
+          const yc = (history[i].y + history[i + 1].y) / 2;
+          ctx.quadraticCurveTo(history[i].x, history[i].y, xc, yc);
+        }
+        const coreGrad = ctx.createLinearGradient(
+          history[0].x, history[0].y,
+          history[history.length - 1].x, history[history.length - 1].y
+        );
+        coreGrad.addColorStop(0, 'rgba(255, 255, 255, 0.8)');
+        coreGrad.addColorStop(0.5, 'rgba(0, 240, 255, 0.4)');
+        coreGrad.addColorStop(1, 'rgba(0, 240, 255, 0)');
+
+        ctx.strokeStyle = coreGrad;
+        ctx.lineWidth = 2.5;
         ctx.stroke();
 
         ctx.restore();
       }
 
-      // 3. Draw Swift Sparkle Dust
+      // 2. Draw Soft Chevron Accents along motion path
+      for (let i = 0; i < history.length; i += 4) {
+        const pt = history[i];
+        if (!pt || pt.speed < 2) continue;
+
+        const alpha = Math.max(0, (1 - i / history.length) * 0.45); // Softer, subtler chevrons
+        const size = Math.max(3, 12 - i * 0.3);
+
+        ctx.save();
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(pt.angle + Math.PI / 2);
+
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = 'rgba(0, 240, 255, 0.5)';
+        ctx.strokeStyle = `rgba(0, 240, 255, ${alpha})`;
+        ctx.lineWidth = 1.5;
+
+        // Soft Chevron V
+        ctx.beginPath();
+        ctx.moveTo(-size / 2, size / 1.8);
+        ctx.lineTo(0, 0);
+        ctx.lineTo(size / 2, size / 1.8);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // 3. Draw Slow Floating Sparkles
       for (let i = 0; i < sparkles.length; i++) {
         const sp = sparkles[i];
         sp.x += sp.vx;
         sp.y += sp.vy;
         sp.alpha -= sp.decay;
-        sp.size *= 0.95;
+        sp.size *= 0.97;
 
         if (sp.alpha <= 0 || sp.size <= 0.2) {
           sparkles.splice(i, 1);
@@ -149,8 +178,8 @@ export default function CursorTrail() {
         }
 
         ctx.save();
-        ctx.globalAlpha = sp.alpha;
-        ctx.shadowBlur = 10;
+        ctx.globalAlpha = sp.alpha * 0.7;
+        ctx.shadowBlur = 8;
         ctx.shadowColor = '#00F0FF';
         ctx.fillStyle = '#00F0FF';
         ctx.beginPath();
