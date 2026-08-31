@@ -29,21 +29,21 @@ export default function Contact() {
     setIsSubmitting(true);
     
     try {
-      if (supabase) {
-        const { error } = await supabase
-          .from('contact_messages')
-          .insert([
-            {
-              name: formData.name,
-              email: formData.email,
-              subject: formData.subject,
-              message: formData.message,
-            }
-          ]);
-        if (error) console.warn('Supabase insertion note:', error.message);
+      // 1. Try internal backend endpoint first (direct PostgreSQL connection)
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        // 2. Fallback to Supabase client if available
+        if (supabase) {
+          await supabase.from('contact_messages').insert([formData]);
+        }
       }
     } catch (err) {
-      console.warn('Form submission handled:', err);
+      console.warn('Contact submission notice:', err);
     } finally {
       setIsSubmitting(false);
       setSubmitted(true);
