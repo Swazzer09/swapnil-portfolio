@@ -24,8 +24,8 @@ const codeSnippets = {
     code: `class AIAgentSuite:
     def __init__(self):
         self.developer = "Swapnil Shelatkar"
-        self.role = "Senior Software Engineer & Business Analyst"
-        self.agents = ["Error Resolution Agent", "HL7 Email Agent"]
+        self.role = "Lead Engineer - 1"
+        self.agents = ["Error Resolution Agent", "HL7 Email Agent", "Scoping Optimizer Agent"]
 
     def execute_prompt_automation(self, project_kickoff_data):
         """Automates project kickoff communications & reduces manual effort"""
@@ -68,9 +68,10 @@ ORDER BY total_patients DESC;`
     lang: 'json',
     code: `{
   "name": "Swapnil Shelatkar",
-  "title": "Senior Software Engineer & Business Analyst",
+  "title": "Lead Engineer - 1 | Senior Software Engineer",
   "company": "CitiusTech",
-  "total_experience": "4.10+ Years",
+  "total_experience": "5+ Years",
+  "hl7_interfaces_delivered": "1200+",
   "key_domains": [
     "Requirement Elicitation & BRD/FRD",
     "Power BI & SQL Data Analytics",
@@ -117,7 +118,7 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-electricBlue opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-electricBlue"></span>
               </span>
-              Sr. Software Engineer @ CitiusTech | 4.10+ Yrs Exp
+              Lead Engineer - 1 @ CitiusTech | 5+ Yrs Exp
             </div>
 
             {/* Main Greeting & Title */}
@@ -127,12 +128,12 @@ export default function Hero() {
 
             <div className="text-xl sm:text-2xl font-bold font-mono text-slate-300 mb-6 flex flex-wrap items-center gap-2">
               <span className="text-electricBlue">&gt;</span>
-              <span className="border-b-2 border-vibrantOrange/80 pb-0.5">Senior Software Engineer & Business Analyst</span>
+              <span className="border-b-2 border-vibrantOrange/80 pb-0.5">Lead Engineer - 1 · Senior Software Engineer</span>
             </div>
 
             {/* Description */}
             <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl mb-8">
-              Performance-driven Senior Software Engineer and Business Analyst with 4.10+ years of experience in Agile environments, requirements elicitation (BRD/FRD), Power BI analytics, SQL data engineering, and AI Agent development.
+              Lead Engineer with 5+ years in US Healthcare IT, delivering HL7 integrations, client-facing implementation work, Power BI analytics, SQL data engineering, and AI Agent development.
             </p>
 
             {/* Key Skill Highlights Pills */}
@@ -145,6 +146,8 @@ export default function Hero() {
                 'AI Agents & Prompting',
                 'Tableau',
                 'Healthcare Interoperability (HL7)',
+                '1200+ HL7 Interfaces',
+                'VPN · SFTP · TCP/IP',
                 'BRD / FRD'
               ].map((skill, index) => (
                 <span
@@ -178,15 +181,15 @@ export default function Hero() {
             {/* Metric snippet bar */}
             <div className="grid grid-cols-3 gap-6 pt-10 mt-10 border-t border-darkBorder/60 w-full">
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white">4.10+</div>
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white">5+</div>
                 <div className="text-xs text-slate-400 font-sans mt-0.5">Years Experience</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-electricBlue">Extra Mile</div>
-                <div className="text-xs text-slate-400 font-sans mt-0.5">Award Winner</div>
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-electricBlue">1200+</div>
+                <div className="text-xs text-slate-400 font-sans mt-0.5">HL7 Interfaces</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-vibrantOrange">2 AI</div>
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-vibrantOrange">3 AI</div>
                 <div className="text-xs text-slate-400 font-sans mt-0.5">Agents Created</div>
               </div>
             </div>
@@ -267,7 +270,7 @@ export default function Hero() {
               <div className="px-4 py-2.5 bg-darkCard/80 border-t border-darkBorder flex items-center justify-between text-[11px] font-mono text-slate-400">
                 <div className="flex items-center gap-2">
                   <Activity className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-                  <span>Role: <span className="text-emerald-400">Senior Software Engineer @ CitiusTech</span></span>
+                  <span>Role: <span className="text-emerald-400">Lead Engineer - 1 @ CitiusTech</span></span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span>UTF-8</span>

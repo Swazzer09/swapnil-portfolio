@@ -64,6 +64,18 @@ const projects = [
     metrics: ['Build/Buy Proposals', 'Steering Committee Packs', 'Risk Mitigation'],
     accent: 'from-blue-600 to-electricBlue',
     borderColor: 'group-hover:border-electricBlue/60'
+  },
+  {
+    id: 5,
+    title: 'Scoping Optimizer Agent',
+    category: 'AI & Gen AI',
+    categoryKey: 'ai',
+    description: 'An AI-enabled scoping assistant created to bring more structure, consistency, and speed to early project planning workflows.',
+    longDescription: 'Created as part of a three-agent AI toolkit alongside the Error Resolution Agent and HL7 Business Email Agent. The Scoping Optimizer Agent supports project kickoff preparation by organizing inputs, improving prompt-driven consistency, and reducing repetitive manual effort.',
+    tech: ['AI Agents', 'Prompt Engineering', 'Project Scoping', 'Business Analysis'],
+    metrics: ['3 AI Agents Created', 'Consistent Scoping', 'Reduced Manual Effort'],
+    accent: 'from-purple-600 to-vibrantOrange',
+    borderColor: 'group-hover:border-purple-500/60'
   }
 ];
 

@@ -11,6 +11,23 @@ import {
 
 const experiences = [
   {
+    role: 'Lead Engineer - 1 (Project Engineer)',
+    company: 'CitiusTech',
+    period: '10/2026 – Present',
+    location: 'Mumbai / Hybrid',
+    badge: 'Current Lead Role',
+    accentColor: 'border-l-electricBlue',
+    iconBg: 'bg-electricBlue/20 text-electricBlue',
+    description: 'Leading end-to-end business analysis, delivery governance, UAT coordination, stakeholder engagement, and Agile practices for client-facing healthcare initiatives.',
+    highlights: [
+      'Elicits, documents, and validates complex business requirements, translating needs into functional specifications, user stories, acceptance criteria, and detailed BRDs.',
+      'Drives delivery coordination across business and technical teams, aligning objectives, implementation, risks, dependencies, and milestones.',
+      'Prepares committee packs and reports delivery status, sprint velocity, risks, dependencies, and mitigation strategies to project and steering teams.',
+      'Evaluates vendor solutions and technical proposals to support informed build-versus-buy decisions and integration architecture.'
+    ],
+    skills: ['Project Governance', 'Stakeholder Management', 'Risk Management', 'Scope Change', 'UAT', 'Agile Delivery']
+  },
+  {
     role: 'Senior Software Engineer',
     company: 'CitiusTech',
     period: '10/2024 – Present',
@@ -85,7 +102,7 @@ export default function Experience() {
           </h2>
 
           <p className="text-slate-400 text-base sm:text-lg">
-            4.10+ years of progressive growth at CitiusTech bridging business stakeholders with technical delivery teams across Agile workflows.
+            5+ years of progressive growth at CitiusTech bridging business stakeholders with technical delivery teams across US Healthcare IT and Agile workflows.
           </p>
         </div>
 

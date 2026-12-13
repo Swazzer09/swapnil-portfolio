@@ -97,7 +97,7 @@ export default function About() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-slate-400 text-base sm:text-lg"
           >
-            Senior Software Engineer & Business Analyst with 4.10+ years of proven impact at CitiusTech in requirements elicitation, data analytics, and AI automation.
+            Lead Engineer with 5+ years of proven impact at CitiusTech in US Healthcare IT, requirements elicitation, data analytics, HL7 delivery, and AI automation.
           </motion.p>
         </div>
 
@@ -117,11 +117,11 @@ export default function About() {
 
               <h3 className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
                 <span className="w-2 h-7 bg-electricBlue rounded-full inline-block" />
-                Senior Software Engineer & Business Analyst
+                Lead Engineer - 1 · Senior Software Engineer & Business Analyst
               </h3>
 
               <p className="text-slate-300 leading-relaxed mb-4">
-                Performance-driven professional with 4.10+ years of experience at **CitiusTech** operating across Agile environments, requirements elicitation, stakeholder management, and data analytics. Skilled in creating BRDs, functional specifications, product backlog management, Scrum ceremonies, UAT coordination, vendor analysis, and Power BI dashboards.
+                Performance-driven professional with 5+ years of experience at **CitiusTech** operating across Agile environments, requirements elicitation, stakeholder management, and data analytics. Skilled in creating BRDs, functional specifications, product backlog management, Scrum ceremonies, UAT coordination, vendor analysis, and Power BI dashboards.
               </p>
 
               <p className="text-slate-300 leading-relaxed mb-6">
@@ -144,6 +144,8 @@ export default function About() {
                   'Creating BRDs, FRDs, user stories, acceptance criteria, and SOP documentation',
                   'Designing interactive Power BI dashboards (DAX, Gauge, Matrix, Waterfall, Trend Analysis)',
                   'Building AI Agents (Error Resolution & HL7 Email Agents) and prompt templates',
+                  'Delivering 1200+ HL7 interfaces across hospital, laboratory, and ambulatory environments',
+                  'Supporting connectivity and integration through VPN, SFTP, TCP/IP, EMR systems, and REST APIs',
                   'Facilitating Scrum ceremonies (Sprint Planning, Standups, Retrospectives, JIRA/Confluence)'
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3 text-sm text-slate-200 font-medium">
@@ -170,6 +172,11 @@ export default function About() {
                 <div className="pb-4 border-b border-darkBorder/60">
                   <div className="text-sm font-bold text-white">Diploma – Electronics & Telecommunication</div>
                   <div className="text-xs font-mono text-vibrantOrange">Vidyalankar Polytechnic (2014 – 2017) | 74%</div>
+                </div>
+
+                <div className="pb-4 border-b border-darkBorder/60">
+                  <div className="text-sm font-bold text-white">SSC</div>
+                  <div className="text-xs font-mono text-electricBlue">Arvind High School (2009 – 2014) | 76.80%</div>
                 </div>
 
                 <div className="pt-2">

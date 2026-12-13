@@ -65,6 +65,20 @@ const skillCategories = [
       { name: 'Documentation & SOPs', level: 95, detail: 'Standard Operating Procedure Files' },
       { name: 'Git & Version Control', level: 88, detail: 'Code Repository Management' }
     ]
+  },
+  {
+    id: 'connectivity',
+    title: 'Healthcare Connectivity & Integration',
+    icon: Cpu,
+    accent: 'electricBlue',
+    skills: [
+      { name: 'HL7 Interface Delivery', level: 95, detail: '1200+ Healthcare Interfaces Delivered' },
+      { name: 'EMR System Integration', level: 92, detail: 'Hospital, Laboratory & Ambulatory Environments' },
+      { name: 'REST APIs', level: 90, detail: 'System Interface Design & Integration' },
+      { name: 'VPN & SFTP', level: 88, detail: 'Secure Connectivity & File Exchange' },
+      { name: 'TCP/IP', level: 88, detail: 'Network Connectivity Fundamentals' },
+      { name: 'Revenue Cycle Management', level: 86, detail: 'US Payer / Provider Context' }
+    ]
   }
 ];
 
